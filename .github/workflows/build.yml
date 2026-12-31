@@ -12,7 +12,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: unzip DriveQuiet.zip
+      - run: unzip -o DriveQuiet.zip
+      - run: gradle -p DriveQuiet assembleDebug
       - run: cp DriveQuiet/app/build/outputs/apk/debug/app-debug.apk "Drive Quiet.apk"
       - uses: actions/upload-artifact@v4
         with:
